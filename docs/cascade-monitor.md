@@ -31,7 +31,7 @@ automatikus számítás megszűnik: nincs második automata, amely a főkapcsol�
 
 Külön Render Cron Job, `*/2 * * * *`, parancs:
 `node scripts/trigger-cascade-monitor.mjs`. Stagingen létrehozott szolgáltatás: `kontener-cascade-monitor-staging`
-(`crn-dbason6q1p3s73cvce30`), Frankfurt, Node 22, külön függőségtelepítés nélkül. Környezeti változói:
+Frankfurt, Node 22, külön függőségtelepítés nélkül. Környezeti változói:
 
 - `CASCADE_MONITOR_APP_BASE_URL`: a célkörnyezet pontos HTTPS originje.
 - `CASCADE_MONITOR_CRON_SECRET`: legalább 32 karakteres véletlen titok; ugyanaz
@@ -141,7 +141,7 @@ engedünk ki. A bezárt böngészős ütemezési próba kész; a fizikai GPS-es 
 
 ## Staging átvételi bizonyítás – 2026-10-19 09:54–09:58 (Budapest)
 
-- Kiadott commit: `38e033c23479404e2d93a35f583049a4a3ffeba2`; Render deploy `dep-dbasnkjbc2fs73cl9ngg`, live 09:54:31. A health alkalmazás/adatbázis OK és a commit egyezik.
+- Kiadott commit: `38e033c23479404e2d93a35f583049a4a3ffeba2`, live 09:54:31. A health alkalmazás/adatbázis OK és a commit egyezik.
 - Staging logikai mentés: 09:31-es export elkészült a migráció előtt. A `20261019060000_cascade_monitor` migráció befejezett. Adatszámok előtte/utána: 62 Order, 63 Job, 36 TransportTask; változatlanok.
 - CI a `793413d830c55b7e0f168345a34371c034bd696d` fejen: 1986 unit, összesen 3221 Vitest teszt 255 fájlban; 174 UI regresszió, külön szállítólevél-, jogosultsági, mobil/tablet- és stabilitási próbák; típusellenőrzés, migrációs paritás, production és Docker build sikeres. CI: https://github.com/beeaibuild/kontener-app/actions/runs/39216294862 .
 - OFF: az adminpanel nem mutat időadatszerkesztést vagy kézi vizsgálatot; a közvetlen GET `/api/admin/cascade` válasza: „A teljes kaszkádfunkció kikapcsolt.”

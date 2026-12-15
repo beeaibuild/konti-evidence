@@ -2,6 +2,8 @@
 
 Curated English summary of the Konti development log (Hungarian original: [full development log](docs/DEVELOPMENT-LOG.md); project overview: [README](README.md)).
 It collects the entries that concern AI evaluation, measurement errors and the separation of claims from evidence.
+Sections 1–3 describe work up to 14 November 2026 and are unchanged since 20 November; [section 6](#6-update-21-november--15-december-2026)
+covers the period after that. Earlier months of the log are in its [archive](docs/archive/DEVELOPMENT-LOG-2026-11.md).
 Dates are local Budapest dates. Numbers are historical snapshots tied to the cited run or release.
 
 ## Context
@@ -27,6 +29,8 @@ evaluation work below concerns that interpretation task. Interpretation safety r
 
 - **In the code:** supported by a merged GitHub PR. This is not the same as a successful production deployment.
 - **Verified:** only within the limits of the specific test, CI run, staging smoke test or other cited evidence.
+- **Private links:** PRs, issues and CI runs of `beeaibuild/kontener-app` are identifiers for the project's own records.
+  They are not publicly, independently verifiable evidence. What an outside reader can check is limited to the files in this repository.
 - **Open:** a physical test, provider integration, deployment or business effect that still has to be shown.
 
 ## 1. Cases where reported results and evidence diverged (recorded 31 October 2026)
@@ -205,6 +209,90 @@ variation be separated? No improvement relative to the noise band is claimed as 
 - **Mid October:** driver tablet and native Android GPS with offline buffer; same-day assignment recommendations using GPS and Google road estimates; AI recommendation at first assignment of a new order (driver, truck, date), with every decision recorded as accepted or modified.
 - **Late October:** staged tests of proactive and reassignment recommendations, delay cascade analysis behind an admin master switch.
 - **November:** interpretation benchmark work above; independent code review of authentication, migrations, AI audit chain, tablet pairing and concurrency, with all findings fixed; AI audit tables made append-only at database level; weekly frozen telemetry snapshots with SHA-256; voice/text order capture with operator review; live pilot with real drivers and tablets.
+- **December (to the 15th):** recommendation life-cycle telemetry and weekly follow-up; partner history at first assignment; return-trip comparison, off by default; overrun, failed-task, container-choice and relocation workflows for the operator.
+
+## 6. Update: 21 November – 15 December 2026
+
+**Natural-language interpretation:** in the private repository (documentation `main` at `a9cd45a`) and its GitHub Actions
+benchmark workflows, checked on 15 December, we found no evidence of a new interpretation measurement after 8 November.
+This statement covers only the evidence available there; it does not rule out a run that was not recorded.
+The latest held-out result found is the one in section 2.
+
+**Versions:** see [versions and what they show](README.md#versions-and-what-they-show). The entries below summarise private
+project records.
+
+**Readable method is not a reproducible result.** This applies to every entry in this section:
+
+| Entry | Method readable in this repository | Reported results |
+| --- | --- | --- |
+| #247 test sensitivity | Yes: [procedure](docs/order-form-regression-evidence.md) | Not independently reproducible: the application, the test and the injected change are not published. |
+| #255 return-trip comparison | Yes: [rules and limits](docs/ai-backhaul-v1.md) | Not independently reproducible: the code and the fixed cost matrix are private. |
+| #258 partner history | Yes: [selection rules](docs/initial-assignment-telemetry.md) | No effect measurement exists. The implementation is private. |
+| #238, #239, chat pilot, #252 | Summary only | Project-reported; not independently reproducible. |
+
+### "Applied" is not "carried out" — recommendation life cycle (PR #238)
+
+**Situation:** in one production case a recommendation was accepted and applied successfully, but the assignment was
+changed back before the trip started. The trip itself was completed. Identifiers, times and business details are left out.
+**Change:** human decision, technical application, override, retention until start, and completion as recommended are now
+counted separately, each with numerator and denominator. Cases with missing data are listed apart.
+In this case the trip counts as completed, but not as completed according to the recommendation.
+**Limit:** neither the reason for the override nor the correctness of the recommendation is proven.
+A match between recommendation and completed trip is an observation, not a causal effect.
+The internal method document is not part of this copy.
+
+### Late outcomes without rewriting frozen reports (PR #239)
+
+A frozen weekly report holds what was known when the week closed. Later completions appear in a separate read-only view,
+once, under the week in which the recommendation was made, and only if they can be attributed unambiguously to that
+recommendation. Ambiguous or incomplete cases are not credited. The two views must not be added together.
+The four existing frozen production reports were unchanged after both releases.
+
+### An empty denominator is not zero percent — private chat pilot
+
+If a trigger matches no case, the response rate is 0/0: **no data**, not 0%. It does not show that every relevant question
+was observed. No link between an AI response and a human decision was verified.
+The period and the case counts of the pilot are left out because of the small number of participants.
+
+### A test that could pass on faulty code (PR #247)
+
+A browser test checked that no route preview appears before a price estimate, but it looked before the page was interactive.
+Project-reported results of a controlled fault injection, with a local change that was never committed:
+
+| Test | Code | Result |
+| --- | --- | --- |
+| Old test | Faulty | 1 of 5 runs: false PASS; the other 4 failed as they should |
+| Corrected test | Same fault | 1 of 1 run: correct FAIL, at the intended assertion |
+| Corrected test | Restored, clean | 10 of 10 runs: PASS |
+
+**Limit:** this concerns one test and one injected fault. It supports no general conclusion about the reliability of the test system.
+No such fault was observed in the application without the injection.
+Method: [regression procedure](docs/order-form-regression-evidence.md) (Hungarian). The results cannot be reproduced from this repository.
+
+### A passing re-run does not explain the failure (issue #252, 14 December)
+
+An unchanged AI confirmation test timed out around midnight and passed on a re-run of the same code.
+The change of the Budapest calendar day is a hypothesis, not a proven cause, and the issue stays open.
+
+### New decision support, benefit not shown (14 December)
+
+- **Partner history at first assignment (PR #258):** the history covers the same active partner and exact address over the
+  last 180 days. It examines at most the 100 most recent completed placements of the drivers who are currently eligible.
+  At least three of these must be verified, **counted together for the eligible drivers, not per driver**; below that, no history is used.
+  The verified count is then shown separately for each driver. A completion is verified only if it can be linked to a recorded AI measurement
+  and the operator's saved decision, and driver, truck and planned day match. Manual assignments without such a measurement are excluded.
+  If a recommendation was overridden, the plan that was saved and carried out counts.
+  Improvement is not verified; a baseline comparison on the same cases is still to be done.
+- **Return-trip comparison (PR #255):** deterministic and read-only, off by default; its production switch state was not checked.
+  It compares the full remaining routes of all affected trucks and gives no partial ranking if route data is missing.
+  In a project-reported synthetic counterexample, a locally attractive option raised the fleet total from 21 to 32 km and is not shown as an improvement.
+  These are synthetic results, not savings, and they cannot be reproduced from this repository.
+  Method: [return-trip comparison](docs/ai-backhaul-v1.md) (Hungarian).
+
+### A gap in the pilot data (21–29 November)
+
+The driver tablets were with the developer in this period. Logins, GPS points and chat messages from these days must be treated
+separately, and missing activity says nothing about the drivers' willingness to use the system.
 
 ## What is not claimed
 

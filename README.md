@@ -4,86 +4,63 @@
 > It contains an English translation of the project README, a curated English evidence summary
 > ([EVIDENCE.md](EVIDENCE.md)) and copies of the referenced technical documents in their original Hungarian (`docs/`).
 > Links to `github.com/beeaibuild/kontener-app` (PRs, CI runs) point to the private repository and do not open publicly.
-> In the public copies, the production domain, the operator's name and development seed credentials have been removed.
+> They are identifiers, not publicly, independently verifiable evidence.
+> In the public copies, the production domain, the operator's name, development seed credentials, relocation fees
+> and internal deploy and test record identifiers have been removed. The historical [reports](reports/README.md) keep their run identifiers.
 
 Konti is a web-based mini ERP for the daily operation of a container service and a small transport fleet.
 It connects orders, dispatch planning, driver tasks, communication, digital documents
 and AI recommendations that are approved by a human.
 
-## Current state — 20 November 2026
+## Current state — 15 December 2026
 
-The verified `main` is `53fc1ff` (#213); the most recent application code change is `46c470b` (#212).
-The 20 November update is a GitHub source and PR check; no new Render check or physical tablet test took place.
-"In main" below means merged code; deployment and physical tablet testing are confirmed by separate evidence.
-Detailed history: [development log](docs/DEVELOPMENT-LOG.md) (Hungarian). English summary of the evaluation work: [EVIDENCE.md](EVIDENCE.md).
+According to Render, the production web service, the shared staging service and the overdue cron job all run
+`a8e1e20` (#262). Production has been LIVE since 19:33:48 on 15 December (Budapest).
+The private CI and P63 gates of #260–262 are recorded as green; #261 and #262 contain database migrations.
+The deploy record confirms the deployment; no new health, smoke or database check was run for this update.
 
-| Area | Current, traceable state |
+"In production" below means the code is deployed. It does not mean that the feature was tried on a physical tablet
+or that its business benefit has been shown. Detailed history: [development log](docs/DEVELOPMENT-LOG.md) (Hungarian).
+English summary of the evaluation work: [EVIDENCE.md](EVIDENCE.md).
+
+### Versions and what they show
+
+| Version | Repository | What it is |
+| --- | --- | --- |
+| `a8e1e20` | private `kontener-app` | Application version in production on 15 December 2026, according to the Render deploy record. |
+| `a9cd45a` | private `kontener-app` | Documentation HEAD of `main` on 15 December, after a documentation-only change (#263). It is the source of this update and is not the deployed version. |
+| [`52a94e9`](https://github.com/beeaibuild/konti-evidence/tree/52a94e9) | public `konti-evidence` | State of this public repository before the residency application was submitted, last changed on 20 November 2026. |
+
+The wording on PR #57, #58 and #247 and two headings in the [development log](docs/DEVELOPMENT-LOG.md) and its October archive also follow the private documentation PR #264,
+which was open when this update was prepared. The first two versions cannot be checked from outside.
+
+| Change since 20 November | In production |
 | --- | --- |
-| Manual order entry from text and voice | #188 in main. Editable transcript, personal Konti context, field-level source and feedback. Green: stated data; blue: completed from context; red, empty: required data missing. Saved only after the operator reviews it. |
-| Order list | #194–195 in main: full delivery address, today's Budapest date as default, descending order number. |
-| Partners and company orders | #196–199 in main: separate ordering parties even with a shared email, manual partner change, private person/company selector, company name, tax number and contact person. |
-| Placement correction | #200–201 in main: change of address, container size and assigned container; server-side price/route preview, re-check on save, transactional booking swap, task update, audit and notification event. |
-| Shared communication | #199 in main: an "All drivers" conversation independent of days. |
-| Idle alert | #202 in main: during an active GPS shift between 07:00 and 17:00 Budapest time, a 30-minute stop confirmed by continuous measurements within a fixed 200 m circle; a one-time sound/admin message and GPS marker. Works while the admin interface is open. |
-| Konti Driver APK | #193: signed 2.0.2 (5), update link that can be shared in chat. Production deploy and download/hash check confirmed on 15 November 2026; physical Samsung update still open. |
-| AI telemetry | #190 and #192 in main: weekly frozen summary, append-only storage, SHA-256, JSON/Markdown export; schema 2 also counts VERIFIED initial assignment decisions. |
-| 17:00 tablet sign-out | #203 in main and in the current production release: shift closes at 17:00 Budapest time; for a normal/internal trip active at that moment, closing is deferred until a GPS stop of 30 minutes within 200 metres. Dispatcher and browser admin sessions remain separate. Verification of the first evening run in production is still open. |
-| Registered partners | #211 in main and in production: registrations without orders and order activity; direct account link, otherwise an unambiguous email match at order time. |
-| AI statistics display | #212 in main and in production: separate counts for same-day and next-day recommendations. Acceptance and execution metrics refer to next-day recommendations; same-day details are shown separately. |
+| Voice and text order entry | #222–226, #229: handling of interrupted recordings; an ambiguous dictation can be continued in chat and prefills the order or internal transport form. Saving remains a separate step. |
+| Manual orders and partners | #234–235, #262: partner search in the name field, Budapest district and postcode completion, editable partner data, optional separate company billing address. |
+| Overruns and failed tasks | #236–237: audited fee decisions; failed tasks can be rescheduled, reassigned, withdrawn or marked as handled. "Handled" does not count as completed. |
+| AI telemetry | #238–239: decision, application, override, retention until start and completion are measured separately; read-only weekly follow-up beside the frozen reports. |
+| Swap or additional container | #245: a logged-in customer chooses between a swap on the existing order and a separate new order. |
+| Container actually taken | #251, #257: the operator or the assigned driver can change it until the trip starts; ordered size and price stay the same. |
+| First AI assignment | #258: verified history for the same partner and exact address can be taken into account, within the limits described in [EVIDENCE.md](EVIDENCE.md#6-update-21-november--15-december-2026). |
+| Return-trip comparison | #255: deterministic, read-only, off by default. The state of the production switch was not checked. |
+| Relocation | #261: two-address relocation of a placed container with a separate fee and continuous rental. |
 
-### Evidence and open checks
+### Open checks
 
-- #188: CI/P63 on the tested source tree: 3586 Vitest and 177 UI tests, production and Docker build.
-- #193: 2330 local unit tests, typecheck, production build, Android unit/release build,
-  APK signing and HTTP/hash check. Production LIVE: 15 November 2026, 15:13 (Budapest).
-- The test counts above belong to the given release; they are not results of re-running today's full `main`.
-- Open: on a Samsung tablet, the 2.0.1 → 2.0.2 update, pairing, login, tasks,
-  background GPS and push. Silent installation and Play Protect exemption are not confirmed.
-- Last documented Render production check (17 November 2026): `46c470b277cdf3c4f95f6722e88e80cafb650067`, deploy
-  `dep-dbu3fvh42hec73bfj280`, LIVE 17 November 2026, 12:21:50 (Budapest).
-  The deploy record confirms the deployment; no new functional or physical tablet test took place now.
-- #209 still open: server-side acknowledgement of the old APK's GPS queue that builds up
-  after automatic shift closing. The production commit above does not contain this fix.
-- #214 still open, built on the #209 branch: authority-checked acknowledgement, without storage,
-  of points arriving after GPS shifts closed on the server side because of a hard expiry.
-  New `GpsShift.serverClosed` field and Prisma migration; existing rows default to false.
-  According to the PR description, migration, typecheck and 37/37 integration tests passed
-  on PostgreSQL 18.6; this was not re-run now. Not yet merged into main, no physical tablet test.
-  After #209 is settled, it needs to target main and pass the required gates for the current main.
-- #208 still open: post-hydration check in the route preview Playwright test.
-- #205 and #207 in main: required CI gates, narrowed checks for documentation PRs,
-  and an exact main SHA and check verification before the manual P63 deployment step.
-  Procedure: [main merge and deployment](docs/main-merge.md).
-
-This 20 November documentation check produced no new evidence for the physical tablet
-and evening/morning operational checks previously marked as open.
-
-### Tablet login and daily availability (16 November 2026)
-
-A successful new tablet login adds the driver and the tablet's truck to the schedule for the
-Budapest calendar day. It keeps resources already assigned; if there is no plan for the day, it creates one.
-Signing out and shift closing do not remove them from the daily schedule. Availability for the next
-day comes from a new daily login or manual assignment; planning ahead remains possible.
-
-A failed login does not change the schedule. Resending an identical login request does not overwrite
-a manual change made in the meantime. No new migration or dependency, and no APK update is needed.
-Login, schedule and daily chat permission updates happen in the same transaction.
-Once the first plan of the day is created, the usual daily assignment limit applies:
-drivers and trucks in that plan can be selected.
-
-Release check: 2347/2347 unit tests, 77/77 PostgreSQL integration tests,
-typecheck, production build and line-length gate PASS. The PostgreSQL run used an isolated 18.6
-test database with all migrations. The production service uses PostgreSQL 16.
-Production LIVE: 16 November 2026, 18:14:44 (Budapest), `c37e2ea`.
-At 18:15, health/database/commit checks on the production domain and on the direct Render host PASS.
-Physical tablet login still to be verified.
+- **GPS:** the server fix #214 and the driver app candidate #244 are open and not in production; staging no longer runs the GPS candidate.
+  Recovery of the local GPS queue of old, closed shifts is not guaranteed. #209 was merged on 23 November.
+- **Physical tests:** Samsung tablet and printed delivery note checks (#251/#257), password autofill in the signed apps,
+  and acceptance of the two-address relocation (#261).
+- **Customer flows:** the first real swap and the first real additional order (#143).
+- **AI:** the business effect of the recommendations, including partner history and return trips, is not shown.
 
 ### AI and measurement limits
 
 The model recommends, the server checks permissions and business rules,
 and the operator decides on execution. The developer tests and historical benchmarks
-of Viber message interpretation are not general accuracy measurements. The latest documented
-18-case held-out set gave automatic results of 6/18, 5/18 and 5/18 over three runs;
+of Viber message interpretation are not general accuracy measurements. In the repository evidence examined on 15 December we found no new interpretation measurement after 8 November 2026.
+The latest documented 18-case held-out set gave automatic results of 6/18, 5/18 and 5/18 over three runs;
 4 cases stable, 2 fluctuating, 12 failed. The cases seen have become development data.
 
 Details: [order capture](docs/order-capture-v1.md),
@@ -97,11 +74,11 @@ The current switch state of the cascade and proactive features must be checked i
 
 | Area | Capabilities implemented in the repository |
 | --- | --- |
-| **Customer and order** | Public container ordering, price estimate, registration and customer account, tracking own orders, cancellation and lifecycle notifications, "container full" signal. |
-| **Admin and dispatcher** | Order and task management, manual orders, containers, drivers and vehicles, partners, internal transport tasks, daily plans and sequence, weekly capacity, dispatch map. |
-| **Driver** | Own daily jobs and status reports, mobile and landscape tablet view, shared operational chat, opening and closing the digital delivery note. |
+| **Customer and order** | Public container ordering, price estimate, registration and customer account, tracking own orders, cancellation and lifecycle notifications, "container full" signal, swap request or separate additional container. |
+| **Admin and dispatcher** | Order and task management, manual orders, containers, drivers and vehicles, editable partners with separate delivery and billing addresses, internal transport tasks, two-address container relocations, overruns and failed tasks, daily plans and sequence, weekly capacity, dispatch map. |
+| **Driver** | Own daily jobs and status reports, mobile and landscape tablet view, shared operational chat, choosing the container actually taken until the trip starts, opening and closing the digital delivery note. |
 | **Communication** | Role-protected shared daily chat, replies and private image attachments, administrable write permissions, notification/email flows. |
-| **AI decision support** | Limited, read-only AI context and chat; recommendations for reassigning overdue tasks and for assigning **same-day** planned tasks; confirmed execution; decision feedback and 7/30/90-day measurement. |
+| **AI decision support** | Limited, read-only AI context and chat; recommendations for reassigning overdue tasks and for assigning **same-day** planned tasks; partner history at first assignment; manual return-trip comparison behind a switch; confirmed execution; decision feedback and 7/30/90-day measurement. |
 | **GPS and route** | Native Android GPS with offline buffer and device pairing; the unified driver app also opens the web driver interface. The daily recommendation can take into account the work sequence of the same vehicle, sufficiently fresh GPS data and a configured road route estimate. |
 | **Documents and finance** | PDF delivery note closed with customer signature, audited email recovery; payment statuses and mock payment; invoicing data preparation and admin interface. |
 
@@ -144,7 +121,7 @@ Related documents: [production bootstrap](docs/production-bootstrap-p39.md), [ba
 ## Documentation and history
 
 - [**Evaluation and verification evidence**](EVIDENCE.md) — curated English summary.
-- [**Development log**](docs/DEVELOPMENT-LOG.md) — milestones, decisions, evidence, open points (Hungarian).
+- [**Development log**](docs/DEVELOPMENT-LOG.md) — current month (Hungarian); archives: [November](docs/archive/DEVELOPMENT-LOG-2026-11.md), [October](docs/archive/DEVELOPMENT-LOG-2026-10.md), [July–September](docs/archive/DEVELOPMENT-LOG-2026-07-09.md).
 - [AI recommendations and execution](docs/operational-recommendations.md) · [AI generation](docs/operational-recommendation-generation.md) · [feedback/telemetry](docs/operational-recommendation-metrics.md).
 - [Operations / migration](docs/migration-workflow.md) · [security logging](docs/logging-health-p33.md) · [tablet and GPS](docs/android-gps-pilot.md).
 

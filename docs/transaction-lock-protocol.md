@@ -31,6 +31,8 @@ nem támogatott: a tranzakción belüli helpernek a kapott `tx`-et kell használ
 | `services/dailyOperations.ts` | napi terv cseréje és törlése |
 | `services/rescheduleDecision.ts` | apply; a dismiss nem operatív írás |
 | `services/jobStatus.ts` | START/COMPLETE/FAIL, Order/Container mellékhatások |
+| `services/driverJobContainer.ts` | sofőri kivittkonténer-csere, foglalás és audit |
+| `api/admin/orders/[id]/placement/route.ts` | admin kihelyezéskorrekció: foglalás és kapcsolódó feladat |
 | `services/orderCancel.ts`, `services/customerOrderCancellation.ts` | lemondás, Job és Container változások |
 | `api/admin/orders/[id]/{assign,jobs,reassign-kihelyezes}/route.ts` | kézi Job-létrehozás és konténerfoglalás |
 | `api/admin/dispatch-runs/route.ts` | fuvarhoz kötés és rakodási/sorrendi mezők |

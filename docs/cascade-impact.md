@@ -1,6 +1,6 @@
 # Kaszkádkockázat – első változat
 
-Állapot: staging pilot, #131 beolvasztva. 2026-10-19 01:15:41 (Europe/Budapest): staging live, commit `2b40d85cd918e074929fcaaa3d3f4a5b112a9500`, Render deploy `dep-dbal51u1egvs73b4t1b0`. A 01:10-es staging export elkészült; a `20261019001000_dispatch_timing` migráció sikeres. A teljes CI zöld (3186 Vitest teszt, típusellenőrzés, migrációs paritás, build, böngészős regressziók, Docker). Health: alkalmazás/adatbázis OK, a kiadott commit egyezik. Adatszámok: 62 rendelés, 63 Job, 31 TransportTask, változatlanok. `KONTI_CASCADE_ENABLED=true` csak stagingen. A mai üres terven a panel betöltése és a vizsgálat hibamentes. Az alap késéslánc/cserejavaslat és időadatmentés stagingpróbája sikeres; részletes bizonyítás alább. Productionhoz nem nyúltunk.
+Állapot: staging pilot, #131 beolvasztva. 2026-10-19 01:15:41 (Europe/Budapest): staging live, commit `2b40d85cd918e074929fcaaa3d3f4a5b112a9500`. A 01:10-es staging export elkészült; a `20261019001000_dispatch_timing` migráció sikeres. A teljes CI zöld (3186 Vitest teszt, típusellenőrzés, migrációs paritás, build, böngészős regressziók, Docker). Health: alkalmazás/adatbázis OK, a kiadott commit egyezik. Adatszámok: 62 rendelés, 63 Job, 31 TransportTask, változatlanok. `KONTI_CASCADE_ENABLED=true` csak stagingen. A mai üres terven a panel betöltése és a vizsgálat hibamentes. Az alap késéslánc/cserejavaslat és időadatmentés stagingpróbája sikeres; részletes bizonyítás alább. Productionhoz nem nyúltunk.
 
 ## Használat
 

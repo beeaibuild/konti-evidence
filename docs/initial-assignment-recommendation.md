@@ -34,8 +34,8 @@ Az eredeti kézi kiosztás szerződése megmarad, beleértve a kézi kapacitás-
 Mentéskor a meglévő tranzakciós aktív erőforrás-, napi terv-, konténer- és rendelésállapot-védelem fut.
 
 A feladatszám nem munkaidő, és az ajánlás nem igazol rakodási időt, teherbírási megfelelést vagy határidőre érkezést.
-2026.10.18-án a valós OpenAI/Google és az operátori felület staging-próbája sikeres (R-2026-0055).
-Ajánlás: STAGING TEST Sofőr / STG-AI-01 / 2026-10-18, 11,9 km / 20 perc Google-útbecsléssel.
+2026.10.18-án a valós OpenAI/Google és az operátori felület staging-próbája sikeres.
+Ajánlás: tesztsofőr / tesztautó / 2026-10-18, 11,9 km / 20 perc Google-útbecsléssel.
 A mezők átírhatók és a javaslat visszaállítható. Mentés nélkül nem keletkezett job vagy kiosztási audit,
 a kiválasztott konténer szabad maradt. A tesztrendelés lemondva. Ezen a próbán tényleges kiosztást nem mentettünk;
 azt a fake-provideres teljes böngészős CI fedi. Terhelt valós munkanapos és production-átvétel továbbra is külön lépés.

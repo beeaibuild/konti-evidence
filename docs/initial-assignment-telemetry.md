@@ -90,5 +90,31 @@ Ez a mérés nem tartalmaz tényleges menetidőt, megtett kilométert vagy pushk
 [#129](https://github.com/beeaibuild/kontener-app/pull/129), commit `3a18f54c5766b077d9356f9dbd607bdf47eff52d`.
 A teljes CI 3159 Vitest- és 174 UI-próbája sikeres. Élő szolgáltatói próbában a változatlan mentés ACCEPTED,
 a kizárólag dátumban módosított mentés MODIFIED / changes.date=true eredményt adott; mindkét hivatkozás VERIFIED.
-Az ajánlások ideje 1988 és 859 ms volt. Mindkét tesztrendelés (R-2026-0056 és R-2026-0057) lemondva,
+Az ajánlások ideje 1988 és 859 ms volt. Mindkét tesztrendelés lemondva,
 0 aktív tesztfeladat, a konténerek szabadok. Ezek tesztadatok, nem üzemi elfogadási arányt igazoló minták.
+
+## Partnerenkénti helyismeret (#254)
+
+Az első kiosztás operátori kérésénél a szerver az aktív partner és a pontos
+irányítószám, város, utca és házszám alapján keres. A rendelés, az ügyfél
+és a cím partnerazonosítójának egyeznie kell. A cím az adott rendelés
+ügyfeléhez tartozzon. Név, GPS-közelség vagy másik telephely nem helyettesíti ezt.
+A partner.context.v1 chatválasz nem bővül.
+
+Az utolsó 180 nap legfeljebb 100 legutóbbi teljesített kihelyezéséből,
+a most jelölhető sofőrökre szűrve legalább három igazolt kiosztás kell.
+A mérés, modellhívás és admin döntése a readInitialAssignmentLifecycle
+szabályai szerint kapcsolódik. A tényleges sofőr, autó és tervezett nap
+egyezzen a mentett döntéssel. A teljesítés időpontja legyen későbbi.
+Felülíráskor a módosított terv számít. Az egyezés nem minőségi értékelés.
+Kézi, mérés nélküli kiosztás nem része a mintának.
+
+Az AiOutputAudit.source.historySource.entityIds a JOB_ASSIGNED_KIHELYEZES
+naplóbejegyzésekre mutat. A historyFacts jelöltenként megőrzi a számlálót.
+Csak a darabszám kerül az eddigi modellbemenethez, azonos sofőr több autójánál
+ugyanaz a szám. Hasonló ismert útidő és terhelés mellett ez kiegészítő szempont.
+Nincs új modellhívás vagy automatikus kiosztás.
+
+Ismétlés: `npx vitest run tests/unit/initialAssignment.test.ts tests/unit/initialAssignmentLifecycle.test.ts tests/unit/initialAssignmentRoute.test.ts`.
+A szintetikus audit-1 módosítás, audit-2 és audit-3 elfogadás. Mindhárom
+teljesült ugyanazzal a sofőrrel. Egyetlen kizárt döntés után a jel eltűnik.
