@@ -149,6 +149,9 @@ Sources: [held-out protocol](docs/viber-holdout-protocol-v1.md), [held-out runne
 
 ### 8 November — held-out set
 
+**Model for all three runs:** OpenAI GPT-4.1 (`gpt-4.1-2025-04-14`), temperature 0.
+The [pre-run case review](data/benchmarks/viber-holdout-v1/REVIEW.md) and [runner documentation](docs/viber-holdout-runner-v1.md) record the fixed model snapshot.
+
 For the frozen commit, 18 new event windows, 43 pseudonymised messages and 35 manual expectations were prepared
 **before** the run (4 working days, 3 drivers, chronological quotas). Raw sources and the name map are not in Git.
 
